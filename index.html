@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Tiger 6 – Unit 4 Reading Practice</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-soft: #e0e7ff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #eef2ff, #f9fafb 55%);
+      color: #111827;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: #4b5563;
+      max-width: 620px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 22px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .reading-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .level-pill {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      white-space: nowrap;
+    }
+
+    .reading-text {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      margin: 10px 0 18px;
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .reading-text p {
+      margin: 6px 0;
+    }
+
+    h3 {
+      margin: 4px 0 10px;
+      font-size: 1.05rem;
+    }
+
+    ol {
+      padding-left: 20px;
+      margin: 0 0 12px;
+    }
+
+    .question {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: #f9fafb;
+      transition: background 0.15s ease, border-color 0.15s ease,
+        transform 0.08s ease;
+    }
+
+    .question.correct {
+      border-color: var(--success);
+      background: #ecfdf3;
+    }
+
+    .question.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .question:hover {
+      transform: translateY(-1px);
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    select,
+    input[type="text"] {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.92rem;
+      min-width: 110px;
+    }
+
+    input[type="text"] {
+      max-width: 180px;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .feedback {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    .btn-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.08s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 18px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary-soft);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .summary {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .hint-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 12px 30px;
+      }
+      .card {
+        padding: 16px 14px 18px;
+      }
+      .reading-text {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Unit 4 – Around the City: Reading Practice</h1>
+    <p class="subtitle">
+      Two short readings to practise understanding times and places in a city.
+      Students get instant feedback on mistakes, but they still have to think
+      and correct their own answers.
+    </p>
+
+    <!-- READING 1 -->
+    <section class="card" id="reading1">
+      <span class="tag">Reading 1</span>
+      <div class="reading-title">
+        <h2>City Sports Weekend</h2>
+        <span class="level-pill">T / F practice</span>
+      </div>
+
+      <div class="reading-text">
+        <p>
+          Last Saturday our city organised a “Sports Weekend” in the main
+          square. It wasn’t in the sports stadium because there was a concert
+          there. There were small football pitches, a climbing wall and a place
+          to play street basketball.
+        </p>
+        <p>
+          My friends and I were really excited. We were at the square at twenty
+          past nine, but the first basketball match was at ten o’clock, so we
+          had time to buy drinks. The sports office had a stand next to the
+          tourist information office. People from different countries were
+          there. One team was from Ireland.
+        </p>
+        <p>
+          The Irish team was amazing. There were three Irish players and two
+          Spanish players in the team. They were the winners of the tournament.
+          After the final, all the teams were in the café in the shopping centre
+          near the square. I was there too. I wanted to talk to an Irish player,
+          but he didn’t speak Spanish, so I practised my English again!
+        </p>
+      </div>
+
+      <h3>Choose <strong>T</strong> (True) or <strong>F</strong> (False).</h3>
+      <p class="hint-note">
+        Tip: Read once for general idea, then again to check details.
+      </p>
+
+      <ol>
+        <li class="question">
+          <label>
+            1. The Sports Weekend was in the sports stadium.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            2. The writer arrived after the first basketball match started.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            3. The sports office had a stand next to the tourist information
+            office.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            4. All the players in the Irish team were from Ireland.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            5. After the final, the teams were in a café in the shopping
+            centre.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            6. The Irish player spoke Spanish very well.
+            <br />
+            <select>
+              <option value="">—</option>
+              <option value="T">T</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <div class="feedback"></div>
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" onclick="checkReading1()">
+          ✅ Check answers
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="resetReading1()">
+          ↺ Reset
+        </button>
+        <span class="summary" id="summary1"></span>
+      </div>
+    </section>
+
+    <!-- READING 2 -->
+    <section class="card" id="reading2">
+      <span class="tag">Reading 2</span>
+      <div class="reading-title">
+        <h2>The Missing Backpack</h2>
+        <span class="level-pill">Names &amp; inference</span>
+      </div>
+
+      <div class="reading-text">
+        <p>
+          Inspector Lee is asking four people about a missing backpack at the
+          shopping centre. The backpack disappeared between half past ten and
+          half past eleven in the morning, near the café and the library.
+        </p>
+        <p><strong>SARA</strong></p>
+        <p>
+          I was at the shopping centre from nine o’clock in the morning. I work
+          in a clothes shop on the ground floor. At half past ten I was in the
+          café with my friend Laura until eleven o’clock. After that, I was back
+          in the shop until two o’clock.
+        </p>
+        <p><strong>MARIO</strong></p>
+        <p>
+          The traffic was horrible, so I was late. I arrived at the shopping
+          centre at quarter to ten. I went directly to the electronics shop on
+          the first floor and I was there until eleven o’clock. Then I walked to
+          the bank next to the supermarket. I was at the bank from eleven
+          o’clock until half past eleven. After lunch I wasn’t in the shopping
+          centre. I was at the port with my family.
+        </p>
+        <p><strong>LISA</strong></p>
+        <p>
+          In the morning I was at the sports stadium with my brother. There was
+          a match at nine o’clock and we left at ten. Then we took a bus to the
+          shopping centre and arrived at half past ten. I went to the bookshop
+          and then to the library on the third floor. I was in the library from
+          eleven o’clock until twenty to twelve.
+        </p>
+        <p><strong>MR BROWN</strong></p>
+        <p>
+          I was at the airport early in the morning because I took a flight at
+          eight o’clock. I came back to the city at ten o’clock and at twenty to
+          eleven I was already in the café at the shopping centre. I was at the
+          café until twenty past eleven. After that, I went to the post office
+          next to the shopping centre.
+        </p>
+      </div>
+
+      <h3>
+        Read and write the correct <strong>names</strong>. Two names are used
+        twice.
+      </h3>
+      <p class="hint-note">
+        Tip: underline (or highlight) the times and places before answering.
+      </p>
+
+      <ol>
+        <li class="question">
+          <label>
+            1. ____________ was at the shopping centre before half past nine.
+            <br />
+            <input type="text" />
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            2. ____________ and ____________ were in the café between twenty to
+            eleven and eleven o’clock.
+            <br />
+            <input type="text" /> and
+            <input type="text" />
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            3. ____________ was in the library from eleven o’clock until twenty
+            to twelve.
+            <br />
+            <input type="text" />
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            4. ____________ was at the bank between eleven o’clock and half past
+            eleven.
+            <br />
+            <input type="text" />
+          </label>
+          <div class="feedback"></div>
+        </li>
+
+        <li class="question">
+          <label>
+            5. After lunch, ____________ was at the port with his family.
+            <br />
+            <input type="text" />
+          </label>
+          <div class="feedback"></div>
+        </li>
+      </ol>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" onclick="checkReading2()">
+          ✅ Check answers
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="resetReading2()">
+          ↺ Reset
+        </button>
+        <span class="summary" id="summary2"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- HELPERS ----------
+    function normalise(str) {
+      return str.trim().toLowerCase();
+    }
+
+    // ---------- READING 1 ----------
+    const reading1Answers = ["F", "F", "T", "F", "T", "F"];
+
+    const reading1Hints = [
+      "Check the first paragraph: where was the Sports Weekend?",
+      "Compare the time they arrived with the time of the first match.",
+      "Look at the sentence about the stand and the tourist information office.",
+      "Read again about the Irish team – how many players and where are they from?",
+      "Look at the place where the teams went after the final.",
+      "Read the last sentence: which language did the writer use with the Irish player?"
+    ];
+
+    function checkReading1() {
+      const section = document.getElementById("reading1");
+      const questions = section.querySelectorAll("ol > li.question");
+      let score = 0;
+
+      questions.forEach((q, index) => {
+        const select = q.querySelector("select");
+        const feedback = q.querySelector(".feedback");
+        const value = select.value;
+
+        q.classList.remove("correct", "incorrect");
+
+        if (!value) {
+          feedback.textContent = "Choose T or F.";
+          return;
+        }
+
+        if (value === reading1Answers[index]) {
+          q.classList.add("correct");
+          feedback.textContent = "Good! This sentence matches the text.";
+          score++;
+        } else {
+          q.classList.add("incorrect");
+          feedback.textContent = reading1Hints[index];
+        }
+      });
+
+      const summary = document.getElementById("summary1");
+      summary.textContent = `Score: ${score} / ${reading1Answers.length}`;
+    }
+
+    function resetReading1() {
+      const section = document.getElementById("reading1");
+      const questions = section.querySelectorAll("ol > li.question");
+      questions.forEach((q) => {
+        const select = q.querySelector("select");
+        const feedback = q.querySelector(".feedback");
+        select.value = "";
+        q.classList.remove("correct", "incorrect");
+        feedback.textContent = "";
+      });
+      document.getElementById("summary1").textContent = "";
+    }
+
+    // ---------- READING 2 ----------
+    // Correct names (students won't see them, only used for checking)
+    const r2Answers = [
+      ["sara"], // Q1
+      ["sara", "mr brown"], // Q2 - first name
+      ["mr brown", "sara"], // Q2 - second name (order doesn't matter)
+      ["lisa"], // Q3
+      ["mario"], // Q4
+      ["mario"] // Q5
+    ];
+
+    const r2Hints = [
+      "Who was already in the shopping centre at nine o’clock?",
+      "Think about the people sitting in the café between 10:40 and 11:00.",
+      "Look at the times for the person in the library.",
+      "Check who went from the electronics shop to the bank at eleven.",
+      "At the end, who went to the port with his family?"
+    ];
+
+    function checkReading2() {
+      const section = document.getElementById("reading2");
+      const questions = section.querySelectorAll("ol > li.question");
+      let score = 0;
+
+      // Q1
+      const q1 = questions[0];
+      const q1Input = q1.querySelector("input");
+      const q1Feedback = q1.querySelector(".feedback");
+      q1.classList.remove("correct", "incorrect");
+      if (!q1Input.value.trim()) {
+        q1Feedback.textContent = "Write a name (Sara, Mario, Lisa or Mr Brown).";
+      } else if (r2Answers[0].includes(normalise(q1Input.value))) {
+        q1.classList.add("correct");
+        q1Feedback.textContent = "Nice! Check the first paragraph to see why.";
+        score++;
+      } else {
+        q1.classList.add("incorrect");
+        q1Feedback.textContent = r2Hints[0];
+      }
+
+      // Q2 (two inputs, order not important)
+      const q2 = questions[1];
+      const q2Inputs = q2.querySelectorAll("input");
+      const q2Feedback = q2.querySelector(".feedback");
+      q2.classList.remove("correct", "incorrect");
+      const firstName = normalise(q2Inputs[0].value);
+      const secondName = normalise(q2Inputs[1].value);
+      if (!firstName || !secondName) {
+        q2Feedback.textContent = "Write two names in the spaces.";
+      } else {
+        const names = [firstName, secondName];
+        const needed = [r2Answers[1][0], r2Answers[2][0]];
+        const ok =
+          names.includes(needed[0]) &&
+          names.includes(needed[1]) &&
+          names[0] !== names[1];
+        if (ok) {
+          q2.classList.add("correct");
+          q2Feedback.textContent =
+            "Good! Both people were in the café at that time.";
+          score++;
+        } else {
+          q2.classList.add("incorrect");
+          q2Feedback.textContent = r2Hints[1];
+        }
+      }
+
+      // Q3
+      const q3 = questions[2];
+      const q3Input = q3.querySelector("input");
+      const q3Feedback = q3.querySelector(".feedback");
+      q3.classList.remove("correct", "incorrect");
+      if (!q3Input.value.trim()) {
+        q3Feedback.textContent = "Write one name.";
+      } else if (r2Answers[3].includes(normalise(q3Input.value))) {
+        q3.classList.add("correct");
+        q3Feedback.textContent = "Exactly – check the times in the library.";
+        score++;
+      } else {
+        q3.classList.add("incorrect");
+        q3Feedback.textContent = r2Hints[2];
+      }
+
+      // Q4
+      const q4 = questions[3];
+      const q4Input = q4.querySelector("input");
+      const q4Feedback = q4.querySelector(".feedback");
+      q4.classList.remove("correct", "incorrect");
+      if (!q4Input.value.trim()) {
+        q4Feedback.textContent = "Write one name.";
+      } else if (r2Answers[4].includes(normalise(q4Input.value))) {
+        q4.classList.add("correct");
+        q4Feedback.textContent =
+          "Correct – look again at the paragraph about the bank.";
+        score++;
+      } else {
+        q4.classList.add("incorrect");
+        q4Feedback.textContent = r2Hints[3];
+      }
+
+      // Q5
+      const q5 = questions[4];
+      const q5Input = q5.querySelector("input");
+      const q5Feedback = q5.querySelector(".feedback");
+      q5.classList.remove("correct", "incorrect");
+      if (!q5Input.value.trim()) {
+        q5Feedback.textContent = "Write one name.";
+      } else if (r2Answers[5].includes(normalise(q5Input.value))) {
+        q5.classList.add("correct");
+        q5Feedback.textContent =
+          "Good! That person wasn’t in the shopping centre in the afternoon.";
+        score++;
+      } else {
+        q5.classList.add("incorrect");
+        q5Feedback.textContent = r2Hints[4];
+      }
+
+      const summary = document.getElementById("summary2");
+      summary.textContent = `Score: ${score} / 5`;
+    }
+
+    function resetReading2() {
+      const section = document.getElementById("reading2");
+      const questions = section.querySelectorAll("ol > li.question");
+      questions.forEach((q) => {
+        q.classList.remove("correct", "incorrect");
+        q.querySelectorAll("input").forEach((inp) => (inp.value = ""));
+        q.querySelector(".feedback").textContent = "";
+      });
+      document.getElementById("summary2").textContent = "";
+    }
+  </script>
+</body>
+</html>
